@@ -74,8 +74,6 @@ for(k in 1:4){
   
   
   
-  saveRDS(data.d, file = "data.rds")
-  
   
   
   
