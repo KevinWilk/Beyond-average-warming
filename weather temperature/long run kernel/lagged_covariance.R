@@ -45,8 +45,9 @@ cov.d.list = list()
 
 # Optional: For parallelizing computations ####################
 options(future.globals.maxSize = 64 * 1024^3)                ##   
-plan(multisession, workers = 120) # MaRC3a: partition=mqtest ##
+#plan(multisession, workers = 120)# MaRC3a: partition=mqtest ##
 #plan(multisession, workers = 60) # MaRC3a: partition=normal ##
+plan(multisession, workers = 30)  # MaRC3a                   ##
 ###############################################################
 
 bandwidth.d = readRDS(paste0("weather temperature/bandwidth selection/Results/bw_Gamma_d_",data.example[[k]],".rds"))
@@ -181,17 +182,17 @@ max.lag.d = rho.hat.d.df |>
               arrange(MONTH, lag) |>
                 mutate(threshold = test.d.val$value) |>
                   group_by(MONTH) |>
-                    summarise(first_lag = lag[which.max(value < threshold)[1]] - 1,.groups = "drop")
+                    summarise(max_lag = if (any(value < threshold)) lag[which(value < threshold)[1]] - 1 else 12,.groups = "drop")
 
 max.lag.s = rho.hat.s.df |>
               arrange(MONTH, lag) |>
                 mutate(threshold = test.s.val$value) |>
                   group_by(MONTH) |>
-                    summarise(first_lag = lag[which(value < threshold)[1]] - 1,.groups = "drop") 
+                    summarise(max_lag = if (any(value < threshold)) lag[which(value < threshold)[1]] - 1 else 12,.groups = "drop") 
 
 
 
-max.lag = data.frame(max.lag.d$MONTH, max.lag = apply(cbind(max.lag.d$first_lag,max.lag.s$first_lag),1,max))
+max.lag = data.frame(max.lag.d$MONTH, max.lag = apply(cbind(max.lag.d$max_lag,max.lag.s$max_lag),1,max))
 
 saveRDS(max.lag , paste0("weather temperature/long run kernel/Results/max_lag_",data.example[[k]],".rds"))
 
