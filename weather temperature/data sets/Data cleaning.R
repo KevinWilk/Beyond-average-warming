@@ -31,27 +31,7 @@ for(k in 1:4){
     sparse.station = c("00433;00424", "01425;01421" , "01975" , "03390"), 
     dense.station  = c("00433", "01420" , "01975" , "03379") 
   )
-  #stations_id von_datum bis_datum Stationshoehe geoBreite geoLaenge   Stationsname                   Bundesland  Abgabe
-  #00424:      19610101  19810101    36           52.5000   13.4667    Berlin-Ostkreuz                Berlin      Frei
-  #00433:      19510101  20260917    48           52.4676   13.4020    Berlin-Tempelhof               Berlin      Frei
-  
-  # Überschneidung: 1961/01/01 1970/12/31 prüfen
-  
-  
-  #01425:      19480101  19620101   103           50.1214    8.6604    Frankfurt/Main (Feldbergstr.)  Hessen      Frei
-  #01421:      19620101  19840901   125           50.1474    8.6746    Frankfurt/Main (Stadt)         Hessen      Frei
-  #01420       19810101  20260917   100           50.0259    8.5213    Frankfurt/Main                 Hessen      Frei 
-  
-  # Überschneidung: 19810101 19840901 prüfen
-  
-  #01975:      19490101  20260917    11           53.6332    9.9881    Hamburg-Fuhlsbüttel            Hamburg     Frei    
-  
-  #stations_id von_datum bis_datum Stationshoehe geoBreite geoLaenge   Stationsname                   Bundesland  Abgabe
-  #03390       19490101  19920517   529           48.1369   11.7094    München-Riem                   Bayern      Frei
-  #03379       19970701  20260917   515           48.1632   11.5429    München-Stadt                  Bayern      Frei
-  
-  # Keine Überschneidung
-  #ABER: 03385 19820101 19990331            515     48.1660   11.5011 München-Nymphenburg                      Bayern                                   Frei   
+
   ####################################
   ####################################
   ####                            ####
