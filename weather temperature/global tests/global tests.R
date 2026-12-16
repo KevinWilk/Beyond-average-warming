@@ -221,7 +221,7 @@ for(k in 1:4){
   p.val[p.val == 0] = 1/10000
   test.center.delta = p.adjust(p.val, method = "holm")
   test.center.delta = format(test.center.delta, scientific  = F)
-  cat(paste0("\n Global difference test of (1952-1962) and (1963-1972) with multiplier bootstrap approximation:"))
+  cat(paste0("\n Global centered difference test of (1952-1962) and (1963-1972) with multiplier bootstrap approximation:"))
   print(test.center.delta)
   
   
@@ -333,7 +333,7 @@ for(k in 1:2){
   p.val[p.val == 0] = 1/10000
   test.centered.delta = p.adjust(p.val, method = "holm")
   test.centered.delta= format(test.centered.delta, scientific  = F)
-  cat(paste0("\n Global difference test of ",periods," with multiplier bootstrap approximation:"))
+  cat(paste0("\n Global centered difference test of ",periods," with multiplier bootstrap approximation:"))
   print(test.centered.delta)
 
   
@@ -397,7 +397,7 @@ for(k in 1:3){
   p.val[p.val == 0] = 1/10000
   test.centered.delta = p.adjust(p.val, method = "holm")
   test.centered.delta = format(test.centered.delta, scientific  = F)
-  cat(paste0("\n Global difference test of ",periods[[k]]," with multiplier bootstrap approximation:"))
+  cat(paste0("\n Global centered difference test of ",periods[[k]]," with multiplier bootstrap approximation:"))
   print(test.centered.delta)
   
   
