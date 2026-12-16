@@ -374,14 +374,14 @@ test.int = function(data.s, data.d, int.est, var.s, var.d, from = 1, to = 12, te
       int.Bootstrap = unlist(future_lapply(1:B, function(i) { MB.int(l.s,l.d, cov, dependent = depend)  },future.seed = T))
       
       if(test == "two-sided"){    p.value = sum(abs(int.Bootstrap) >= abs(test.stat)[m] )/length(int.Bootstrap)
-                                  q.upper       = quantile(int.Bootstrap, probs = (alpha[m]+1)/2,     Type = 2, na.rm = T)
-                                  q.lower       = quantile(int.Bootstrap, probs = (1-(alpha[m]+1)/2), Type = 2, na.rm = T)
+                                  q.upper       = quantile(int.Bootstrap, probs = (alpha[m]+1)/2,     type = 2, na.rm = T)
+                                  q.lower       = quantile(int.Bootstrap, probs = (1-(alpha[m]+1)/2), type = 2, na.rm = T)
                                   result = c(p.value = p.value, quantile.LO = q.lower, quantile.UP = q.upper)}
       if(test == "right-sided"){  p.value = sum( int.Bootstrap     >=     test.stat[m]  )/length(int.Bootstrap)
-                                  q       = quantile(int.Bootstrap, probs = alpha[m], Type = 2, na.rm = T)
+                                  q       = quantile(int.Bootstrap, probs = alpha[m], type = 2, na.rm = T)
                                   result = c(p.value = p.value, quantile = q)}
       if(test == "left-sided"){   p.value = sum( int.Bootstrap     <=     test.stat[m]  )/length(int.Bootstrap)
-                                  q       = quantile(int.Bootstrap, probs = (1-alpha[m]), Type = 2, na.rm = T)
+                                  q       = quantile(int.Bootstrap, probs = (1-alpha[m]), type = 2, na.rm = T)
                                   result = c(p.value = p.value, quantile = q)}
       
       result
