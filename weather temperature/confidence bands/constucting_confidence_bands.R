@@ -56,8 +56,6 @@ for(k in 1:4){
 
   # Loading bandwidths for mean and difference estimation
   Bandwidths = readRDS(paste0("weather temperature/bandwidth selection/Results/bw_",data.example[[k]],".rds"))
-  Bandwidths = Bandwidths * 0.75
-  Bandwidths[c(2,3),][Bandwidths[c(2,3),] < 0.06]  = 0.06
   
   # Mean and difference function estimation
   est = est.results(data.s.34h,data.d.34h,Bandwidths,from = 1,to = 12)
