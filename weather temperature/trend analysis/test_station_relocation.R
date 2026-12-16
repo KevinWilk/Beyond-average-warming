@@ -331,7 +331,7 @@ for(k in c(1,2)){                                                               
                                      filter(Year > 1968 | Year == 1968  & !(MONTH %in% month.name[1:6]))     ##
   }                                                                                                          ##
                                                                                                              ##
-  set.seed(2005)
+  set.seed(2002)
   args.MB       = list(est = est, bandwidth = Bandwidths, B = 10000, dependent = T)
   integral.test = test.int(s.24h.part1, s.24h.part2, unique(est$delta.int$ESTIMATE), lr.var.1.month, lr.var.2.month, 
                            from = 1, to = 12, test = "two-sided", alpha = rep(0.95,12), approx = "MB", args.MB)
@@ -385,7 +385,7 @@ for(k in c(1,2)){                                                               
 ### Dependent Multiplier Bootstrap on non centered difference function for each month ########################   
 ##############################################################################################################            
                                                                                                             ## 
-  set.seed(2005)                                                                                            ##
+  set.seed(2002)                                                                                            ##
   q.list = q.month(s.24h.part1, s.24h.part2, Bandwidths, est, lr.Gamma,                                     ##
                    from = 1, to = 12, alpha = rep(0.95,12), B = 10000, depend = T, int = F)                 ##
                                                                                                             ##
@@ -452,7 +452,7 @@ for(k in c(1,2)){                                                               
 ##############################################################################################################               
 ### Dependent Multiplier Bootstrap on non centered difference function for each month ########################   
 ##############################################################################################################  
-  set.seed(2004)                                                                                            ##
+  set.seed(2002)                                                                                            ##
   q.list = q.month(s.24h.part1, s.24h.part2, Bandwidths, est, P.Gamma.lr,                                   ##
                    from = 1, to = 12, alpha = rep(0.95,12), B = 10000, depend = T, int = T)                 ##
                                                                                                             ##
@@ -568,7 +568,7 @@ plan(multisession, workers = 60) # MaRC3a: partition=normal                     
   k = 1                                                                                      #################
   data.example = list( "Frankfurt_Main" )                                                    #################
   station      = list("01420")                                                               #################
-  load(paste0("weather temperature/data sets/",data.example[[k]],".RData"))                  #################                                                                                           #################  
+  load(paste0("weather temperature/data sets/",data.example[[k]],".RData"))                  #################                                                                                                
   # Seperate in two time periods                                                             #################  
                                                                                              #################
                                                                                              #################
@@ -726,7 +726,7 @@ options(future.globals.maxSize = 64 * 1024^3)                                   
 plan(multisession, workers = 60) # MaRC3a: partition=normal                                                  ##
                                                                                                              ##
   # 1 (Frankfurt am Main)                                                                                    ##
-  k = 1                                                                                                      ##                                                                                                          ##   
+  k = 1                                                                                                      ##                                                                                                                                                                                                             ##   
   data.example = list( "Frankfurt_Main" )                                                                    ##
   station      = list("01420")                                                                               ##
   load(paste0("weather temperature/data sets/",data.example[[k]],".RData"))                                  ##
@@ -777,7 +777,7 @@ plan(multisession, workers = 60) # MaRC3a: partition=normal                     
   d.24h.part1 = data.d.24h |> filter(Year < 2014 | Year == 2014  &   MONTH %in% month.name[1:10])              ##                           
   d.24h.part2 = data.d.24h |> filter(Year > 2014 | Year == 2014  & !(MONTH %in% month.name[1:10]))             ##
   
-  set.seed(2005)
+  set.seed(2003)
   args.MB       = list(est = est, bandwidth = Bandwidths, B = 10000, dependent = T)
   integral.test = test.int(d.24h.part1, d.24h.part2, unique(est$delta.int$ESTIMATE), lr.var.1.month, lr.var.2.month, 
                            from = 1, to = 12, test = "two-sided", alpha = rep(0.95,12), approx = "MB", args.MB)
@@ -828,7 +828,7 @@ plan(multisession, workers = 60) # MaRC3a: partition=normal                     
   ### Dependent Multiplier Bootstrap on non centered difference function for each month ######################
   ############################################################################################################          
                                                                                                             ## 
-  set.seed(2005)                                                                                            ##
+  set.seed(2003)                                                                                            ##
   q.list = q.month(d.24h.part1, d.24h.part2, Bandwidths, est, lr.Gamma,                                     ##
                    from = 1, to = 12, alpha = rep(0.95,12), B = 10000, depend = T, int = F)                 ##
                                                                                                             ##
@@ -896,7 +896,7 @@ plan(multisession, workers = 60) # MaRC3a: partition=normal                     
  #############################################################################################################               
  ## Dependent Multiplier Bootstrap on non centered difference function for each month ########################   
  #############################################################################################################  
-  set.seed(2004)                                                                                            ##
+  set.seed(2003)                                                                                            ##
   q.list = q.month(d.24h.part1, d.24h.part2, Bandwidths, est, P.Gamma.lr,                                   ##
                    from = 1, to = 12, alpha = rep(0.95,12), B = 10000, depend = T, int = T)                 ##
                                                                                                             ##
