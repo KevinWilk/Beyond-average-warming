@@ -304,7 +304,7 @@ for(k in 1:2){                                                                  
   }else if(k == 2){ s.24h.part1 = data.s.24h |> filter(Year <= 1961)                                         ##
                     s.24h.part2 = data.s.24h |> filter(Year >= 1962)}                                        ##
   
-  set.seed(2005)
+  set.seed(2001)
   args.MB       = list(est = est, bandwidth = Bandwidths, B = 10000, dependent = T)
   integral.test = test.int(s.24h.part1, s.24h.part2, unique(est$delta.int$ESTIMATE), lr.var.1.month, lr.var.2.month, 
                            from = 1, to = 12, test = "two-sided", alpha = rep(0.95,12), approx = "MB", args.MB)
@@ -356,7 +356,7 @@ for(k in 1:2){                                                                  
 ### Dependent Multiplier Bootstrap on non centered difference function for each month ########################   
 ##############################################################################################################            
                                                                                                             ## 
-  set.seed(2005)                                                                                            ##
+  set.seed(2001)                                                                                            ##
   q.list = q.month(s.24h.part1, s.24h.part2, Bandwidths, est, lr.Gamma,                                     ##
                    from = 1, to = 12, alpha = rep(0.95,12), B = 10000, depend = T, int = F)                 ##
                                                                                                             ##
@@ -423,7 +423,7 @@ for(k in 1:2){                                                                  
 ##############################################################################################################               
 ### Dependent Multiplier Bootstrap on non centered difference function for each month ########################   
 ##############################################################################################################  
-  set.seed(2004)                                                                                            ##
+  set.seed(2001)                                                                                            ##
   q.list = q.month(s.24h.part1, s.24h.part2, Bandwidths, est, P.Gamma.lr,                                   ##
                    from = 1, to = 12, alpha = rep(0.95,12), B = 10000, depend = T, int = T)                 ##
                                                                                                             ##
